@@ -1,3 +1,3 @@
 """
-Command-line interface.
+WorkerBee command-line interface.
 """

@@ -1,7 +1,7 @@
 """
 WorkerBee.
 
-A secure, local-first AI runtime for planning and executing digital work.
+A secure, local-first AI runtime.
 """
 
 from __future__ import annotations

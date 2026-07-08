@@ -2,17 +2,32 @@
 
 > Your AI That Gets Work Done.
 
-WorkerBee is a secure, local-first AI runtime capable of planning,
-executing, verifying and remembering real-world digital work.
+WorkerBee is a secure, local-first AI runtime capable of planning, executing,
+verifying and remembering real-world digital work.
 
 ## Status
 
-🚧 Under active development.
+**Version:** 0.1.0a1
 
-Current Version:
+Development Status: Alpha
 
-0.1.0-alpha
+## Requirements
+
+- Python 3.13+
+- uv
+
+## Installation
+
+```bash
+uv sync --all-groups
+```
+
+## Run
+
+```bash
+uv run workerbee --version
+```
 
 ## License
 
-Apache License 2.0"# WorkerBee" 
+Apache License 2.0

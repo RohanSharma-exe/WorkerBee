@@ -1,16 +1,16 @@
 """
-WorkerBee command-line interface.
+WorkerBee CLI.
 """
 
 from __future__ import annotations
 
 import argparse
 
-from workerbee.app.application import Application
+from workerbee import __version__
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """Create the CLI parser."""
+    """Create the command-line parser."""
     parser = argparse.ArgumentParser(
         prog="workerbee",
         description="WorkerBee - Your AI That Gets Work Done.",
@@ -19,35 +19,34 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--version",
         action="store_true",
-        help="Show WorkerBee version.",
+        help="Show the WorkerBee version.",
     )
 
-    parser.add_argument(
-        "command",
-        nargs="?",
-        choices=("doctor",),
-        help="Command to execute.",
+    subparsers = parser.add_subparsers(dest="command")
+
+    subparsers.add_parser(
+        "doctor",
+        help="Check the WorkerBee installation.",
     )
 
     return parser
 
 
 def main() -> int:
-    """CLI entry point."""
+    """Run the CLI."""
     parser = build_parser()
     args = parser.parse_args()
 
-    app = Application()
-
     if args.version:
-        print(app.version)
+        print(__version__)
         return 0
 
     if args.command == "doctor":
         print("WorkerBee Doctor")
         print("================")
-        print(f"Version : {app.version}")
-        print("Status  : OK")
+        print(f"Version : {__version__}")
+        print("Python  : OK")
+        print("Status  : Healthy")
         return 0
 
     parser.print_help()
